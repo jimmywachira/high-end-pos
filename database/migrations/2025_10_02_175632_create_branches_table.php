@@ -13,7 +13,16 @@ return new class extends Migration
     {
         Schema::create('branches', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('code')->unique();
+            $table->text('address');
+            $table->string('phone');
+            $table->string('email')->nullable();
+            $table->json('tax_settings')->nullable();
+            $table->json('pos_settings')->nullable();
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

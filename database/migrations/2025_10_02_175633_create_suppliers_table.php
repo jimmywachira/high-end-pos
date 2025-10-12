@@ -12,8 +12,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('suppliers', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+             $table->id();
+    $table->string('name');
+    $table->string('contact_person')->nullable();
+    $table->string('email')->nullable();
+    $table->string('phone');
+    $table->text('address')->nullable();
+    $table->string('tax_number')->nullable();
+    $table->string('payment_terms')->nullable(); // net_30, net_60, etc
+    $table->boolean('is_active')->default(true);
+    $table->timestamps();
+    $table->softDeletes();
         });
     }
 

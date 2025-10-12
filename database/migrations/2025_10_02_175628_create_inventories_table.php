@@ -12,8 +12,21 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('inventories', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+             $table->id();
+    $table->foreignId('product_id')->constrained()->onDelete('cascade');
+    $table->foreignId('variant_id')->nullable()->constrained('product_variants')->onDelete('cascade');
+    $table->foreignId('branch_id')->constrained()->onDelete('cascade');
+    $table->integer('quantity')->default(0);
+    $table->integer('min_stock')->default(10);
+    $table->integer('max_stock')->nullable();
+    $table->string('batch_number')->nullable();
+    $table->date('expiry_date')->nullable();
+    $table->decimal('cost_price', 12, 2);
+    $table->timestamps();
+    
+    $table->unique(['product_id', 'variant_id', 'branch_id', 'batch_number'], 'stock_unique');
+    $table->index(['branch_id', 'quantity']);
+    $table->index('expiry_date');
         });
     }
 

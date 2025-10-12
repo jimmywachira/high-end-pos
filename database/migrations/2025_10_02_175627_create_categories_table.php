@@ -12,8 +12,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+ $table->id();
+    $table->string('name');
+    $table->string('slug')->unique();
+    $table->foreignId('parent_id')->nullable()->constrained('categories')->onDelete('cascade');
+    $table->text('description')->nullable();
+    $table->string('image')->nullable();
+    $table->integer('sort_order')->default(0);
+    $table->boolean('is_active')->default(true);
+    $table->timestamps();
+    $table->softDeletes();
+    
+    $table->index(['parent_id', 'is_active']);
         });
     }
 

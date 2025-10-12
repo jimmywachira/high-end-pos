@@ -13,7 +13,19 @@ return new class extends Migration
     {
         Schema::create('purchase_orders', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+    $table->string('po_number')->unique();
+    $table->foreignId('supplier_id')->constrained();
+    $table->foreignId('branch_id')->constrained();
+    $table->foreignId('created_by')->constrained('users');
+    $table->string('status')->default('pending'); // pending, approved, received, cancelled
+    $table->decimal('total_amount', 12, 2);
+    $table->date('expected_date')->nullable();
+    $table->date('received_date')->nullable();
+    $table->text('notes')->nullable();
+    $table->timestamps();
+    $table->softDeletes();
+    
+    $table->index(['branch_id', 'status']);
         });
     }
 
